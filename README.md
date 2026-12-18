@@ -1,1 +1,1 @@
-# Test
+Suni Intelekt haqqinda faktlar
