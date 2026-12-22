@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>Rəngli Günlər — Emosiya gündəliyi</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #292a35;
+      --muted: #858594;
+      --paper: #fffefa;
+      --line: #eceaf0;
+      --purple: #7658d6;
+      --purple-light: #f0edff;
+      --shadow: 0 16px 48px rgba(48, 41, 79, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      position: relative;
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 8% 12%, rgba(255, 183, 104, .34), transparent 31rem),
+        radial-gradient(ellipse at 92% 9%, rgba(187, 157, 255, .34), transparent 34rem),
+        radial-gradient(ellipse at 75% 88%, rgba(108, 225, 203, .25), transparent 35rem),
+        linear-gradient(135deg, #fff4e8 0%, #f6f0ff 48%, #eafbf8 100%);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      position: fixed;
+      z-index: 0;
+      width: min(44vw, 560px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      content: "";
+      filter: blur(75px);
+      opacity: .38;
+      pointer-events: none;
+      animation: color-drift 22s ease-in-out infinite alternate;
+    }
+    body::before {
+      top: -190px;
+      left: -170px;
+      background: conic-gradient(from 25deg, #ffcb75, #ff8ea4, #a58cff, #ffcb75);
+    }
+    body::after {
+      right: -170px;
+      bottom: -240px;
+      background: conic-gradient(from 85deg, #65d9c4, #9b8cff, #ffd074, #65d9c4);
+      animation-delay: -11s;
+    }
+    @keyframes color-drift {
+      from { transform: translate3d(-12px, -8px, 0) scale(.92) rotate(0deg); }
+      to { transform: translate3d(38px, 28px, 0) scale(1.08) rotate(18deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::before, body::after { animation: none; }
+    }
+
+    button, input, textarea { font: inherit; }
+    button { color: inherit; }
+
+    .page { position: relative; z-index: 1; width: min(1120px, calc(100% - 36px)); margin: 0 auto; padding: 32px 0 52px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 750; letter-spacing: -.3px; }
+    .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 15px; background: linear-gradient(135deg, #ffb84f, #f079b5 52%, #8c70e8); color: white; font-size: 21px; box-shadow: 0 7px 18px #d977a544; }
+    .top-note { color: var(--muted); font-size: 13px; }
+
+    .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin: 0 0 25px; }
+    .eyebrow { color: var(--purple); font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
+    h1 { margin: 8px 0 7px; font-size: clamp(29px, 5vw, 43px); letter-spacing: -1.7px; line-height: 1.08; }
+    .intro p { max-width: 550px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .today-button { flex: 0 0 auto; border: 0; border-radius: 13px; padding: 12px 16px; background: linear-gradient(110deg, #ffb84f, #f17eaa 55%, #8e73e8); color: white; font-size: 13px; font-weight: 750; cursor: pointer; box-shadow: 0 8px 20px #c46da633; transition: transform .18s ease, box-shadow .18s ease; }
+    .today-button:hover { transform: translateY(-2px); box-shadow: 0 11px 24px #c46da644; }
+
+    .dashboard { display: grid; grid-template-columns: minmax(0, 1fr) 285px; gap: 18px; align-items: start; }
+    .main-card, .side-card { border: 1px solid rgba(255, 255, 255, .88); border-radius: 22px; background: rgba(255, 254, 250, .94); box-shadow: 0 18px 52px rgba(80, 57, 118, .11); backdrop-filter: blur(12px); }
+    .main-card { padding: 23px; }
+    .side-card { padding: 22px; }
+    .calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .period-title { margin: 0; font-size: 21px; letter-spacing: -.6px; }
+    .nav-tools { display: flex; align-items: center; gap: 8px; }
+    .icon-button { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 11px; background: white; cursor: pointer; font-size: 17px; }
+    .icon-button:hover { background: #f7f5ff; border-color: #d7d0f4; }
+    .view-tabs { display: inline-flex; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: #f8f7fa; }
+    .tab { border: 0; border-radius: 9px; padding: 8px 12px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .tab.active { background: white; color: var(--purple); box-shadow: 0 2px 6px rgba(44, 38, 67, .08); }
+    .calendar-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+    .calendar-toolbar .hint { color: var(--muted); font-size: 12px; }
+    .weekdays, .days-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+    .weekdays { margin-bottom: 8px; }
+    .weekday { padding: 4px 0; color: #9998a3; text-align: center; font-size: 10px; font-weight: 750; letter-spacing: .5px; text-transform: uppercase; }
+    .day-cell {
+      position: relative; display: flex; min-height: 91px; flex-direction: column; align-items: flex-start;
+      border: 1px solid #eeecf1; border-radius: 14px; padding: 9px; background: white; text-align: left;
+      cursor: pointer; transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .day-cell:hover { transform: translateY(-2px); border-color: #d7d0f4; box-shadow: 0 7px 16px rgba(48, 41, 79, .08); }
+    .day-cell.outside { background: #faf9f7; color: #c3c1c9; }
+    .day-cell.today { border-color: #8d78e4; box-shadow: inset 0 0 0 1px #8d78e4; }
+    .day-cell.has-entry { border-color: transparent; color: #302d38; }
+    .day-number { font-size: 12px; font-weight: 700; }
+    .day-emoji { margin-top: auto; font-size: 20px; line-height: 1; }
+    .day-caption { overflow: hidden; width: 100%; margin-top: 5px; color: rgba(41, 42, 53, .78); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+    .day-dot { position: absolute; right: 9px; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.05); }
+    .week-grid { min-height: 167px; }
+
+    .year-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .month-card { min-width: 0; border: 1px solid var(--line); border-radius: 15px; padding: 12px; background: white; cursor: pointer; text-align: left; }
+    .month-card:hover { border-color: #c9c0f1; background: #fcfbff; }
+    .month-card-title { margin-bottom: 10px; font-size: 12px; font-weight: 750; }
+    .mini-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+    .mini-day { aspect-ratio: 1; border-radius: 4px; background: #f0eff2; }
+    .mini-day.filler { background: transparent; }
+    .year-legend { display: flex; align-items: center; gap: 7px; margin-top: 15px; color: var(--muted); font-size: 11px; }
+    .legend-swatch { width: 12px; height: 12px; border: 1px solid #eceaf0; border-radius: 4px; background: #f0eff2; }
+
+    .side-title { margin: 0; font-size: 15px; letter-spacing: -.2px; }
+    .side-subtitle { margin: 5px 0 17px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .stat-main { display: flex; align-items: center; gap: 13px; margin-bottom: 19px; }
+    .stat-orb { display: grid; place-items: center; width: 52px; height: 52px; flex: 0 0 auto; border: 4px solid white; border-radius: 50%; background: linear-gradient(135deg, #ffd34e, #ff8585, #9f8bff); box-shadow: 0 3px 12px #292a3522; font-size: 23px; }
+    .stat-number { font-size: 24px; font-weight: 800; letter-spacing: -1px; }
+    .stat-label { margin-top: 1px; color: var(--muted); font-size: 11px; }
+    .mood-list { display: grid; gap: 12px; }
+    .mood-row { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 8px; font-size: 11px; }
+    .mood-color { width: 13px; height: 13px; border-radius: 5px; }
+    .mood-name { color: #5e5d69; }
+    .mood-count { color: #898895; font-weight: 700; }
+    .mood-bar { grid-column: 2 / -1; height: 4px; margin-top: -5px; overflow: hidden; border-radius: 9px; background: #f0eff3; }
+    .mood-bar span { display: block; height: 100%; border-radius: inherit; }
+    .empty-note { padding: 13px; border-radius: 12px; background: #f8f7fa; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .coach-card { margin-top: 18px; border: 1px solid #f1d9e8; border-radius: 17px; padding: 15px; background: linear-gradient(135deg, #fff1d7, #ffeaf0 53%, #efebff); }
+    .coach-head { display: flex; align-items: center; gap: 10px; }
+    .coach-mark { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 12px; background: linear-gradient(135deg, #ffae49, #ec79ae 55%, #8d73e7); color: white; font-size: 17px; box-shadow: 0 4px 12px #ca6e9a33; }
+    .coach-head h3 { margin: 0 0 3px; font-size: 13px; }
+    .coach-head span:not(.coach-mark) { color: #777181; font-size: 9px; }
+    .coach-message { min-height: 58px; margin: 13px 0 11px; color: #4c465a; font-size: 11px; line-height: 1.65; }
+    .coach-button { border: 1px solid #ffffffbd; border-radius: 10px; padding: 8px 11px; background: #ffffffb8; color: #684f9f; font-size: 10px; font-weight: 750; cursor: pointer; }
+    .coach-button:hover:not(:disabled) { background: white; }
+    .coach-button:disabled { opacity: .58; cursor: default; }
+    .quote { margin-top: 20px; border-radius: 14px; padding: 14px; background: #f6f3ff; color: #62568d; font-size: 11px; line-height: 1.6; }
+    .quote strong { display: block; margin-bottom: 3px; color: #53417e; }
+    .footer-note { margin: 16px 3px 0; color: #a09eaa; font-size: 10px; line-height: 1.5; }
+
+    .overlay { position: fixed; z-index: 5; inset: 0; display: none; place-items: center; padding: 18px; background: rgba(35, 32, 48, .44); backdrop-filter: blur(5px); }
+    .overlay.open { display: grid; }
+    .dialog { width: min(510px, 100%); max-height: min(760px, 94vh); overflow: auto; border: 1px solid #ffffff99; border-radius: 22px; padding: 24px; background: var(--paper); box-shadow: 0 25px 80px #19162844; }
+    .dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 19px; }
+    .dialog-date { margin: 0 0 5px; font-size: 22px; letter-spacing: -.7px; }
+    .dialog-help { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .close-button { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 10px; background: #f3f1f5; color: #706e7b; cursor: pointer; font-size: 18px; }
+    .section-label { margin: 18px 0 9px; font-size: 12px; font-weight: 800; }
+    .mood-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .mood-option { display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 11px; padding: 8px; background: white; cursor: pointer; text-align: left; font-size: 11px; }
+    .mood-option:hover { border-color: #c9c0f1; }
+    .mood-option.selected { border-color: var(--purple); background: #f5f2ff; color: #5942ad; box-shadow: inset 0 0 0 1px var(--purple); }
+    .mood-option .swatch { width: 12px; height: 12px; flex: 0 0 auto; border-radius: 50%; }
+    .intensity-row { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 11px; }
+    .intensity-row input { flex: 1; accent-color: var(--purple); }
+    .emoji-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+    .emoji-option { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 11px; background: white; cursor: pointer; font-size: 20px; }
+    .emoji-option.selected { border-color: var(--purple); background: #f5f2ff; }
+    .optional-label { color: var(--muted); font-size: 10px; font-weight: 500; }
+    .meme-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .meme-option { display: flex; min-height: 67px; align-items: flex-start; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 9px; background: white; cursor: pointer; text-align: left; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+    .meme-option:hover { transform: translateY(-1px); border-color: #d7c8f2; }
+    .meme-option.selected { border-color: #9c78de; background: #f7f2ff; box-shadow: inset 0 0 0 1px #9c78de; }
+    .meme-emoji { flex: 0 0 auto; font-size: 18px; line-height: 1.2; }
+    .meme-caption { color: #5f5c69; font-size: 10px; line-height: 1.45; white-space: pre-line; }
+    textarea { display: block; width: 100%; min-height: 88px; resize: vertical; border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; outline: none; color: var(--ink); font-size: 13px; line-height: 1.5; }
+    textarea:focus { border-color: #9c88eb; box-shadow: 0 0 0 3px #7658d61a; }
+    .dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
+    .delete-button { border: 0; padding: 10px 0; background: transparent; color: #b86b70; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .action-right { display: flex; gap: 8px; }
+    .secondary-button, .save-button { border: 0; border-radius: 11px; padding: 11px 15px; font-size: 12px; font-weight: 750; cursor: pointer; }
+    .secondary-button { background: #f2f0f5; color: #6f6c79; }
+    .save-button { background: var(--purple); color: white; }
+    .save-button:hover { background: #6344ca; }
+    .toast { position: fixed; z-index: 8; right: 20px; bottom: 20px; transform: translateY(15px); opacity: 0; pointer-events: none; border-radius: 12px; padding: 12px 16px; background: #292a35; color: white; box-shadow: 0 8px 25px #292a3533; font-size: 12px; transition: all .2s ease; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 850px) {
+      .dashboard { grid-template-columns: minmax(0, 1fr) 255px; gap: 12px; }
+      .main-card { padding: 17px; }
+      .day-cell { min-height: 78px; padding: 7px; }
+      .side-card { padding: 18px; }
+    }
+    @media (max-width: 680px) {
+      .page { width: min(100% - 24px, 520px); padding-top: 19px; }
+      .topbar { margin-bottom: 24px; }
+      .top-note { display: none; }
+      .intro { display: block; }
+      .today-button { margin-top: 15px; }
+      .dashboard { grid-template-columns: 1fr; }
+      .side-card { order: 2; }
+      .main-card { padding: 14px 11px; border-radius: 18px; }
+      .calendar-head { flex-wrap: wrap; margin-bottom: 15px; }
+      .period-title { font-size: 19px; }
+      .tab { padding: 7px 10px; }
+      .calendar-toolbar .hint { font-size: 10px; }
+      .weekdays, .days-grid { gap: 4px; }
+      .day-cell { min-height: 61px; border-radius: 10px; padding: 6px; }
+      .day-emoji { font-size: 16px; }
+      .day-caption { font-size: 8px; }
+      .weekday { font-size: 9px; }
+      .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .month-card { padding: 9px; }
+      .mood-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dialog { padding: 19px; }
+    }
+    @media (max-width: 380px) {
+      .day-cell { min-height: 52px; }
+      .day-caption { display: none; }
+      .view-tabs { width: 100%; justify-content: space-between; }
+      .tab { flex: 1; padding-inline: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>rəngli günlər</span></div>
+      <span class="top-note">Öz hisslərinə yer aç. Hər günün öz rəngi var.</span>
+    </header>
+
+    <section class="intro">
+      <div>
+        <div class="eyebrow">Sənin şəxsi duyğu xəritən</div>
+        <h1>Bu gün hansı rəngdədir?</h1>
+        <p>Gününü hisslərinlə rənglə, kiçik anlarını yadda saxla və zamanla öz hekayənin rənglərinə bax.</p>
+      </div>
+      <button class="today-button" id="todayButton">＋ &nbsp;Bu günü qeyd et</button>
+    </section>
+
+    <section class="dashboard">
+      <div class="main-card">
+        <div class="calendar-head">
+          <h2 class="period-title" id="periodTitle"></h2>
+          <div class="nav-tools">
+            <button class="icon-button" id="prevButton" aria-label="Əvvəlki dövr">‹</button>
+            <button class="icon-button" id="nextButton" aria-label="Növbəti dövr">›</button>
+            <div class="view-tabs" role="tablist" aria-label="Təqvim görünüşü">
+              <button class="tab active" data-view="month" role="tab" aria-selected="true">Ay</button>
+              <button class="tab" data-view="week" role="tab" aria-selected="false">Həftə</button>
+              <button class="tab" data-view="year" role="tab" aria-selected="false">İl</button>
+            </div>
+          </div>
+        </div>
+        <div class="calendar-toolbar">
+          <span class="hint" id="periodHint">Bir günə toxun, hissini qeyd et ✨</span>
+          <span class="hint">Rənglər hisslərinin qarışığıdır</span>
+        </div>
+        <div id="calendar"></div>
+      </div>
+
+      <aside class="side-card">
+        <h2 class="side-title" id="summaryTitle">Sənin rənglərin</h2>
+        <p class="side-subtitle" id="summarySubtitle">Seçilən dövrün kiçik xülasəsi</p>
+        <div id="summary"></div>
+        <section class="coach-card" aria-labelledby="coachTitle">
+          <div class="coach-head">
+            <span class="coach-mark">✦</span>
+            <div><h3 id="coachTitle">Duyğu bələdçin</h3><span>Yerli, qayda əsaslı · qeydlərin cihazda qalır</span></div>
+          </div>
+          <p class="coach-message" id="coachMessage" aria-live="polite"></p>
+          <button class="coach-button" id="coachButton" type="button">Başqa fikir <span aria-hidden="true">↻</span></button>
+        </section>
+        <div class="quote"><strong>Kiçik xatırlatma</strong>Hər hissin öz yeri var. Bu gündəlik doğru və ya yanlış duyğu axtarmır — sadəcə sənə qulaq asır. 💜</div>
+        <p class="footer-note">Qeydlərin yalnız bu cihazda saxlanılır. İstədiyin vaxt gününü dəyişə və ya silə bilərsən.</p>
+      </aside>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dialogDate">
+    <section class="dialog">
+      <div class="dialog-head">
+        <div><h2 class="dialog-date" id="dialogDate"></h2><p class="dialog-help">Bu gün içində hansı hisslər vardı? Birini və ya bir neçəsini seç.</p></div>
+        <button class="close-button" id="closeButton" aria-label="Bağla">×</button>
+      </div>
+      <div class="section-label">Hisslərini seç</div>
+      <div class="mood-picker" id="moodPicker"></div>
+      <div class="section-label">Bu hisslər nə qədər güclü idi?</div>
+      <div class="intensity-row"><span>Yüngül</span><input id="intensity" type="range" min="1" max="5" value="3"><span>Güclü</span></div>
+      <div class="section-label">Günün stikerini seç</div>
+      <div class="emoji-picker" id="emojiPicker"></div>
+      <div class="section-label">Günün memi <span class="optional-label">(istəyə bağlı)</span></div>
+      <div class="meme-picker" id="memePicker"></div>
+      <div class="section-label">Günün yadigarı</div>
+      <textarea id="noteInput" maxlength="400" placeholder="Bu gün nə baş verdi? Nə hiss etdin? İstəsən, bir neçə cümlə yaz..."></textarea>
+      <div class="dialog-actions">
+        <button class="delete-button" id="deleteButton">Qeydi sil</button>
+        <div class="action-right"><button class="secondary-button" id="cancelButton">Ləğv et</button><button class="save-button" id="saveButton">Günü saxla</button></div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      const moods = [
+        { id: "joy", name: "Sevinc", color: "#FFD34E", emoji: "😄" },
+        { id: "calm", name: "Sakitlik", color: "#70C8B2", emoji: "😌" },
+        { id: "love", name: "Sevgi", color: "#F28FA5", emoji: "🥰" },
+        { id: "sad", name: "Kədər", color: "#7D9BE8", emoji: "😢" },
+        { id: "anger", name: "Hirs", color: "#F17A62", emoji: "😠" },
+        { id: "anxiety", name: "Narahatlıq", color: "#A18AE6", emoji: "😰" },
+        { id: "surprise", name: "Təəccüb", color: "#F0A75B", emoji: "😮" },
+        { id: "tired", name: "Yorğunluq", color: "#9B9AA7", emoji: "😴" }
+      ];
+      const stickers = ["😊", "😂", "🥰", "😌", "😢", "😤", "😮", "😴", "🎉", "🌈", "☕", "🌱", "✨", "💜", "🫶", "🐱"];
+      const memes = [
+        { id: "late-night", emoji: "🌙", text: "Mən: bu gecə tez yatıram\nHəmçinin mən, 02:47-də: 👀", short: "02:47-də hələ oyağam" },
+        { id: "five-minutes", emoji: "😅", text: "Mən: 5 dəqiqəyə hazıram\nMən, 25 dəqiqə sonra: hələ evdəyəm", short: "5 dəqiqə... 25 dəqiqə sonra" },
+        { id: "many-tabs", emoji: "🤯", text: "Mən: çox rahatam\nBeynim: 37 açıq pəncərə", short: "Beynimdə 37 açıq pəncərə" },
+        { id: "one-episode", emoji: "📺", text: "Mən: sadəcə bir bölüm\nSaat: səhər 4-dür", short: "Sadəcə bir bölüm idi..." },
+        { id: "snack-first", emoji: "🥨", text: "Görüləcək işlər: çox\nMən: əvvəlcə qəlyanaltı", short: "Əvvəlcə qəlyanaltı" },
+        { id: "sale", emoji: "🛍️", text: "Mən: bu gün qənaət edəcəm\nEndirim: mənim haqqımda?", short: "Endirim mənim haqqımda?" }
+      ];
+      const monthNames = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "İyun", "İyul", "Avqust", "Sentyabr", "Oktyabr", "Noyabr", "Dekabr"];
+      const weekNames = ["B.e.", "Ç.a.", "Çər.", "C.a.", "Cüm.", "Şən.", "Baz."];
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const todayKey = keyOf(today);
+      let anchor = new Date(today);
+      let view = "month";
+      let editingDate = null;
+      let selectedMoods = [];
+      let selectedSticker = "😊";
+      let selectedMeme = "";
+      let storageWarning = "";
+      let coachTips = [];
+      let coachTipIndex = 0;
+      let entries = loadEntries();
+
+      const $ = (id) => document.getElementById(id);
+      const calendar = $("calendar");
+      const overlay = $("overlay");
+      const moodPicker = $("moodPicker");
+      const emojiPicker = $("emojiPicker");
+      const memePicker = $("memePicker");
+
+      function keyOf(date) {
+        return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+      }
+      function dateFromKey(key) {
+        const parts = key.split("-").map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+      function loadEntries() {
+        try {
+          const value = JSON.parse(localStorage.getItem("rengli-gunler-entries") || "{}");
+          return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+        } catch (error) {
+          storageWarning = "Yadda saxlanmış qeydləri oxumaq mümkün olmadı. Brauzer yaddaşını yoxla.";
+          return {};
+        }
+      }
+      function saveEntries() {
+        try {
+          localStorage.setItem("rengli-gunler-entries", JSON.stringify(entries));
+          return true;
+        } catch (error) {
+          showToast("Yadda saxlamaq mümkün olmadı. Brauzer yaddaşını yoxla.");
+          return false;
+        }
+      }
+      function dateLabel(date, includeYear) {
+        return date.getDate() + " " + monthNames[date.getMonth()].toLowerCase() + (includeYear ? " " + date.getFullYear() : "");
+      }
+      function mixGradient(entry) {
+        const colors = (entry.moods || []).map((id) => moods.find((mood) => mood.id === id)).filter(Boolean).map((mood) => mood.color);
+        if (!colors.length) return "#f0eff2";
+        if (colors.length === 1) return colors[0];
+        const stops = colors.map((color, index) => {
+          const from = Math.round(index / colors.length * 100);
+          const to = Math.round((index + 1) / colors.length * 100);
+          return color + " " + from + "% " + to + "%";
+        });
+        return "linear-gradient(135deg, " + stops.join(", ") + ")";
+      }
+      function moodText(entry) {
+        return (entry.moods || []).map((id) => moods.find((mood) => mood.id === id)).filter(Boolean).map((mood) => mood.name).join(" · ");
+      }
+      function openEditor(date) {
+        editingDate = new Date(date);
+        const key = keyOf(editingDate);
+        const entry = entries[key] || {};
+        selectedMoods = Array.isArray(entry.moods) ? entry.moods.slice() : [];
+        selectedSticker = entry.sticker || "😊";
+        selectedMeme = entry.meme || "";
+        $("dialogDate").textContent = dateLabel(editingDate, true);
+        $("noteInput").value = entry.note || "";
+        $("intensity").value = entry.intensity || 3;
+        $("deleteButton").style.visibility = entries[key] ? "visible" : "hidden";
+        renderPickers();
+        overlay.classList.add("open");
+        $("closeButton").focus();
+      }
+      function closeEditor() { overlay.classList.remove("open"); editingDate = null; }
+      function renderPickers() {
+        moodPicker.innerHTML = "";
+        moods.forEach((mood) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "mood-option" + (selectedMoods.includes(mood.id) ? " selected" : "");
+          button.setAttribute("aria-pressed", selectedMoods.includes(mood.id) ? "true" : "false");
+          button.innerHTML = '<span class="swatch" style="background:' + mood.color + '"></span><span>' + mood.emoji + " " + mood.name + "</span>";
+          button.addEventListener("click", () => {
+            selectedMoods = selectedMoods.includes(mood.id) ? selectedMoods.filter((id) => id !== mood.id) : selectedMoods.concat(mood.id);
+            renderPickers();
+          });
+          moodPicker.appendChild(button);
+        });
+        emojiPicker.innerHTML = "";
+        stickers.forEach((sticker) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "emoji-option" + (selectedSticker === sticker ? " selected" : "");
+          button.textContent = sticker;
+          button.setAttribute("aria-label", sticker);
+          button.setAttribute("aria-pressed", selectedSticker === sticker ? "true" : "false");
+          button.addEventListener("click", () => { selectedSticker = sticker; renderPickers(); });
+          emojiPicker.appendChild(button);
+        });
+        memePicker.innerHTML = "";
+        const noMeme = document.createElement("button");
+        noMeme.type = "button";
+        noMeme.className = "meme-option" + (selectedMeme ? "" : " selected");
+        noMeme.setAttribute("aria-pressed", selectedMeme ? "false" : "true");
+        noMeme.innerHTML = '<span class="meme-emoji">🙈</span><span class="meme-caption">Mem seçmə</span>';
+        noMeme.addEventListener("click", () => { selectedMeme = ""; renderPickers(); });
+        memePicker.appendChild(noMeme);
+        memes.forEach((meme) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "meme-option" + (selectedMeme === meme.id ? " selected" : "");
+          button.setAttribute("aria-pressed", selectedMeme === meme.id ? "true" : "false");
+          const emoji = document.createElement("span");
+          emoji.className = "meme-emoji";
+          emoji.textContent = meme.emoji;
+          const caption = document.createElement("span");
+          caption.className = "meme-caption";
+          caption.textContent = meme.text;
+          button.append(emoji, caption);
+          button.addEventListener("click", () => { selectedMeme = selectedMeme === meme.id ? "" : meme.id; renderPickers(); });
+          memePicker.appendChild(button);
+        });
+      }
+      function saveEntry() {
+        if (!editingDate) return;
+        if (!selectedMoods.length) {
+          showToast("Ən azı bir hiss seç, sonra gününü saxla.");
+          return;
+        }
+        entries[keyOf(editingDate)] = {
+          moods: selectedMoods.slice(),
+          sticker: selectedSticker,
+          meme: selectedMeme,
+          note: $("noteInput").value.trim(),
+          intensity: Number($("intensity").value)
+        };
+        if (!saveEntries()) return;
+        closeEditor();
+        render();
+        showToast("Günün rəngi yadda saxlandı ✨");
+      }
+      function deleteEntry() {
+        if (!editingDate) return;
+        delete entries[keyOf(editingDate)];
+        if (!saveEntries()) return;
+        closeEditor();
+        render();
+        showToast("Gün qeydlərindən silindi.");
+      }
+      function showToast(message) {
+        const toast = $("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+      function makeDayCell(date, outside) {
+        const key = keyOf(date);
+        const entry = entries[key];
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "day-cell" + (outside ? " outside" : "") + (key === todayKey ? " today" : "") + (entry ? " has-entry" : "");
+        const meme = entry && memes.find((item) => item.id === entry.meme);
+        const description = entry ? moodText(entry) + (meme ? " · Mem: " + meme.text.replace("\n", " · ") : "") : "hiss əlavə et";
+        button.setAttribute("aria-label", dateLabel(date, true) + ": " + description);
+        if (entry) button.style.background = mixGradient(entry);
+        if (meme) button.title = meme.text.replace("\n", " · ");
+        const number = document.createElement("span");
+        number.className = "day-number";
+        number.textContent = date.getDate();
+        button.appendChild(number);
+        if (entry) {
+          const emoji = document.createElement("span");
+          emoji.className = "day-emoji";
+          emoji.textContent = entry.sticker || "✨";
+          button.appendChild(emoji);
+          if (meme || entry.note) {
+            const caption = document.createElement("span");
+            caption.className = "day-caption";
+            caption.textContent = [meme && meme.short, entry.note].filter(Boolean).join(" · ");
+            button.appendChild(caption);
+          } else {
+            const label = document.createElement("span");
+            label.className = "day-caption";
+            label.textContent = moodText(entry);
+            button.appendChild(label);
+          }
+        }
+        button.addEventListener("click", () => openEditor(date));
+        return button;
+      }
+      function renderMonth() {
+        const year = anchor.getFullYear();
+        const month = anchor.getMonth();
+        $("periodTitle").textContent = monthNames[month] + " " + year;
+        $("periodHint").textContent = "Bir günə toxun, hissini qeyd et ✨";
+        const weekdays = document.createElement("div");
+        weekdays.className = "weekdays";
+        weekNames.forEach((name) => {
+          const label = document.createElement("div");
+          label.className = "weekday";
+          label.textContent = name;
+          weekdays.appendChild(label);
+        });
+        const grid = document.createElement("div");
+        grid.className = "days-grid";
+        const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const cellCount = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+        for (let index = 0; index < cellCount; index++) {
+          const date = new Date(year, month, index - firstWeekday + 1);
+          grid.appendChild(makeDayCell(date, date.getMonth() !== month));
+        }
+        calendar.append(weekdays, grid);
+      }
+      function renderWeek() {
+        const start = new Date(anchor);
+        start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        $("periodTitle").textContent = dateLabel(start, false) + " – " + dateLabel(end, true);
+        $("periodHint").textContent = "Həftənin hər günü öz hekayəsini danışır";
+        const weekdays = document.createElement("div");
+        weekdays.className = "weekdays";
+        weekNames.forEach((name) => {
+          const label = document.createElement("div");
+          label.className = "weekday";
+          label.textContent = name;
+          weekdays.appendChild(label);
+        });
+        const grid = document.createElement("div");
+        grid.className = "days-grid week-grid";
+        for (let index = 0; index < 7; index++) {
+          const date = new Date(start);
+          date.setDate(start.getDate() + index);
+          grid.appendChild(makeDayCell(date, false));
+        }
+        calendar.append(weekdays, grid);
+      }
+      function renderYear() {
+        const year = anchor.getFullYear();
+        $("periodTitle").textContent = "Rəngli xatirələr · " + year;
+        $("periodHint").textContent = "Ayın üzərinə toxun, həmin ayı aç";
+        const grid = document.createElement("div");
+        grid.className = "year-grid";
+        for (let month = 0; month < 12; month++) {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "month-card";
+          const title = document.createElement("div");
+          title.className = "month-card-title";
+          title.textContent = monthNames[month];
+          card.appendChild(title);
+          const mini = document.createElement("div");
+          mini.className = "mini-days";
+          const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+          const count = new Date(year, month + 1, 0).getDate();
+          for (let blank = 0; blank < firstWeekday; blank++) {
+            const filler = document.createElement("span");
+            filler.className = "mini-day filler";
+            mini.appendChild(filler);
+          }
+          for (let day = 1; day <= count; day++) {
+            const date = new Date(year, month, day);
+            const entry = entries[keyOf(date)];
+            const cell = document.createElement("span");
+            cell.className = "mini-day";
+            if (entry) cell.style.background = mixGradient(entry);
+            if (keyOf(date) === todayKey) cell.style.outline = "1px solid #7658d6";
+            mini.appendChild(cell);
+          }
+          card.appendChild(mini);
+          card.addEventListener("click", () => { anchor = new Date(year, month, 1); view = "month"; updateTabs(); render(); });
+          grid.appendChild(card);
+        }
+        calendar.appendChild(grid);
+        const legend = document.createElement("div");
+        legend.className = "year-legend";
+        legend.innerHTML = '<span class="legend-swatch"></span> Qeyd edilməyən gün <span style="margin-left:8px">·</span> Rəngli xana — qeyd etdiyin gün';
+        calendar.appendChild(legend);
+      }
+      function entriesInPeriod() {
+        return Object.keys(entries).filter((key) => {
+          const date = dateFromKey(key);
+          if (view === "year") return date.getFullYear() === anchor.getFullYear();
+          if (view === "month") return date.getFullYear() === anchor.getFullYear() && date.getMonth() === anchor.getMonth();
+          const start = new Date(anchor);
+          start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+          const end = new Date(start);
+          end.setDate(end.getDate() + 7);
+          return date >= start && date < end;
+        });
+      }
+      function renderCoach(keys, counts) {
+        const moodTips = {
+          joy: "Sevincin daha çox görünür. Hansı kiçik anın sənə bu hissi verdiyini xatırla — bəlkə onu yenidən yaşatmaq olar. 🌞",
+          calm: "Sakitlik bu dövrün rənglərindəndir. Sənə rahatlıq verən balaca vərdişlərdən birinə bu gün də vaxt ayıra bilərsən. 🍃",
+          love: "Sevgi və yaxınlıq ön plana çıxıb. Bu hissi yaradan birinə təşəkkür mesajı göndərmək xoş ola bilər. 💗",
+          sad: "Kədər də hisslərinin bir parçası ola bilər. Özünə yumşaq davran; istəsən, güvəndiyin biri ilə bölüş. 💙",
+          anger: "Hirs bəzən vacib bir ehtiyacı göstərir. Bir az dayanıb “Mənə indi nə lazımdır?” deyə düşünmək kömək edə bilər. 🌶️",
+          anxiety: "Narahatlıq hiss edəndə diqqətini bir balaca, idarə edə bildiyin addıma yönəlt. Tələsməyə ehtiyac yoxdur. 💜",
+          surprise: "Təəccüb yeni və gözlənilməz anların izidir. Bu dövrdə səni ən çox təəccübləndirən nə oldu? ✨",
+          tired: "Yorğunluq bədəninin fasilə istədiyini xatırlada bilər. Mümkündürsə, özünə qısa bir nəfəs arası ver. ☁️"
+        };
+        coachTips = [];
+        if (!keys.length) {
+          coachTips.push("Hələ qeyd yoxdur. Bir gününü rəngləndirəndən sonra burada hisslərinə uyğun kiçik düşüncə və tövsiyələr görəcəksən. 🌈");
+        } else {
+          const topMood = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+          coachTips.push(moodTips[topMood] || "Hisslərini qeyd etmək özünə qulaq asmağın gözəl başlanğıcıdır. Bu gün sənin üçün vacib olanı seç. ✨");
+          if (Object.keys(counts).length > 1) {
+            coachTips.push("Bu dövrdə bir neçə fərqli hiss yaşanmısan. Onların hamısına yer vermək olar — hisslər bir-birini inkar etmir. 🎨");
+          } else {
+            coachTips.push("Öz qeydlərinə nəzər sal: bu hissi gücləndirən anlar nə idi? Kiçik müşahidələr özünü daha yaxşı tanımağa kömək edə bilər. 🌱");
+          }
+          const notedDays = keys.filter((key) => entries[key].note).length;
+          if (notedDays) coachTips.push("Günlərin " + notedDays + "-də kiçik xatirə yazmısan. Bu qeydlər vaxt keçdikcə öz hekayənin rənglərini görməyə kömək edəcək. 📖");
+        }
+        coachTipIndex = 0;
+        $("coachMessage").textContent = coachTips[coachTipIndex];
+        $("coachButton").disabled = coachTips.length < 2;
+      }
+      function renderSummary() {
+        const keys = entriesInPeriod();
+        $("summaryTitle").textContent = view === "year" ? "İlin rəngləri · " + anchor.getFullYear() : "Sənin rənglərin";
+        $("summarySubtitle").textContent = view === "year" ? "İl ərzində yadda saxladığın günlər" : view === "week" ? "Bu həftənin kiçik xülasəsi" : "Bu ayın kiçik xülasəsi";
+        const summary = $("summary");
+        summary.innerHTML = "";
+        if (!keys.length) {
+          summary.innerHTML = '<div class="empty-note">Hələ bu dövr üçün qeyd yoxdur. Bir günün rəngini seçərək başla 🌱</div>';
+          renderCoach(keys, {});
+          return;
+        }
+        const counts = {};
+        keys.forEach((key) => {
+          (entries[key].moods || []).forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
+        });
+        const topMood = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+        const main = document.createElement("div");
+        main.className = "stat-main";
+        const orb = document.createElement("div");
+        orb.className = "stat-orb";
+        orb.textContent = topMood ? moods.find((mood) => mood.id === topMood).emoji : "✨";
+        const text = document.createElement("div");
+        text.innerHTML = '<div class="stat-number">' + keys.length + '</div><div class="stat-label">rənglənmiş ' + (keys.length === 1 ? "gün" : "gün") + "</div>";
+        main.append(orb, text);
+        summary.appendChild(main);
+        const list = document.createElement("div");
+        list.className = "mood-list";
+        Object.keys(counts).sort((a, b) => counts[b] - counts[a]).slice(0, 5).forEach((id) => {
+          const mood = moods.find((item) => item.id === id);
+          const row = document.createElement("div");
+          row.className = "mood-row";
+          row.innerHTML = '<span class="mood-color" style="background:' + mood.color + '"></span><span class="mood-name">' + mood.emoji + " " + mood.name + '</span><span class="mood-count">' + counts[id] + "</span><span class=\"mood-bar\"><span style=\"width:" + Math.max(8, Math.round(counts[id] / keys.length * 100)) + "%;background:" + mood.color + '"></span></span>';
+          list.appendChild(row);
+        });
+        summary.appendChild(list);
+        renderCoach(keys, counts);
+      }
+      function updateTabs() {
+        document.querySelectorAll(".tab").forEach((button) => {
+          const active = button.dataset.view === view;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      }
+      function render() {
+        calendar.innerHTML = "";
+        if (view === "month") renderMonth();
+        else if (view === "week") renderWeek();
+        else renderYear();
+        renderSummary();
+      }
+      function movePeriod(amount) {
+        if (view === "year") anchor = new Date(anchor.getFullYear() + amount, anchor.getMonth(), 1);
+        else if (view === "month") anchor = new Date(anchor.getFullYear(), anchor.getMonth() + amount, 1);
+        else { anchor = new Date(anchor); anchor.setDate(anchor.getDate() + amount * 7); }
+        render();
+      }
+
+      $("todayButton").addEventListener("click", () => { anchor = new Date(today); view = "month"; updateTabs(); openEditor(today); });
+      $("prevButton").addEventListener("click", () => movePeriod(-1));
+      $("nextButton").addEventListener("click", () => movePeriod(1));
+      document.querySelectorAll(".tab").forEach((button) => button.addEventListener("click", () => {
+        view = button.dataset.view;
+        updateTabs();
+        render();
+      }));
+      $("saveButton").addEventListener("click", saveEntry);
+      $("deleteButton").addEventListener("click", deleteEntry);
+      $("coachButton").addEventListener("click", () => {
+        if (coachTips.length < 2) return;
+        coachTipIndex = (coachTipIndex + 1) % coachTips.length;
+        $("coachMessage").textContent = coachTips[coachTipIndex];
+      });
+      $("closeButton").addEventListener("click", closeEditor);
+      $("cancelButton").addEventListener("click", closeEditor);
+      overlay.addEventListener("click", (event) => { if (event.target === overlay) closeEditor(); });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && overlay.classList.contains("open")) closeEditor(); });
+      render();
+      if (storageWarning) showToast(storageWarning);
+    })();
+  </script>
+</body>
+</html>
